@@ -6,7 +6,15 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     port: 5173,
-    open: true
+    open: true,
+    host: '0.0.0.0',
+    // 允许反向代理域名访问（云端部署必需）
+    allowedHosts: true
+  },
+  preview: {
+    host: '0.0.0.0',
+    // 允许反向代理域名访问（云端部署必需）
+    allowedHosts: true
   },
   build: {
     outDir: 'dist',
