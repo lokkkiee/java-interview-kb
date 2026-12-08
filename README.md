@@ -70,16 +70,16 @@ java-interview-kb/
 
 **免费额度**：个人账号免费版 Hobby 计划，100GB 带宽/月，够个人项目长期使用。
 
-### 方案 B：GitHub Pages（零额外平台）
+### 方案 B：GitHub Pages（已配置好 Actions，每次 push 自动部署）
 
-1. 推送代码到 GitHub 仓库
-2. 在 `vite.config.js` 中设置 base（GitHub 项目页地址形如 `username.github.io/repo`）：
-   ```js
-   base: '/java-interview-kb/'
-   ```
-3. GitHub 仓库 → **Settings → Pages → Deploy from a branch**
-4. 分支选 `main`，目录选 `gh-pages`（或用 actions 构建后推送）
-5. 等待 1~2 分钟，访问 `https://<用户名>.github.io/java-interview-kb/`
+项目已内置 `.github/workflows/deploy.yml` 工作流：
+
+1. 推送代码到 GitHub 仓库（`git push`）即自动触发构建
+2. 工作流执行 `npm ci → npm run build → deploy-pages`，产物发布到 Pages
+3. 仓库 **Settings → Pages** 中 Source 选择 **GitHub Actions**（首次需手动启用一次）
+4. 1~2 分钟后访问 `https://<用户名>.github.io/java-interview-kb/`
+
+> `vite.config.js` 已设置 `base: './'`（相对路径），GitHub Pages 子路径与根路径部署均兼容，无需额外配置。
 
 ### 方案 C：Netlify（拖拽即部署，无需 Git）
 

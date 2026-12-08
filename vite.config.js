@@ -18,8 +18,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    // 部署到子路径（如 GitHub Pages 项目页）时设置 base
-    // 例如 GitHub Pages 项目页：base: '/java-interview-kb/'
-    base: '/'
+    // 相对路径 base：根路径部署（WorkBuddy 云端）与子路径部署（GitHub Pages 项目页）都兼容
+    base: './'
   }
 })
