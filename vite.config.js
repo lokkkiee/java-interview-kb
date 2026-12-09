@@ -19,6 +19,8 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     // 相对路径 base：根路径部署（WorkBuddy 云端）与子路径部署（GitHub Pages 项目页）都兼容
+    // 注意：本环境下 vite build 存在配置文件 base 字段丢失的问题，
+    // 故同时在 package.json 的 build 脚本中通过 --base=./ 显式指定（双保险）。
     base: './'
   }
 })
